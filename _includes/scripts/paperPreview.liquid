@@ -1,0 +1,57 @@
+<!-- Paper preview: clicking a publication thumbnail opens its arXiv PDF in a popup -->
+<script>
+  (function () {
+    var links = document.querySelectorAll('.paper-preview-link');
+    if (!links.length) return;
+
+    var modal = document.createElement('div');
+    modal.className = 'paper-preview-modal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.innerHTML =
+      '<div class="paper-preview-dialog">' +
+      '<div class="paper-preview-header">' +
+      '<span class="paper-preview-title"></span>' +
+      '<a class="paper-preview-open" target="_blank" rel="noopener">Open on arXiv ↗</a>' +
+      '<button type="button" class="paper-preview-close" aria-label="Close">&times;</button>' +
+      '</div>' +
+      '<iframe class="paper-preview-frame" title="Paper preview"></iframe>' +
+      '</div>';
+    document.body.appendChild(modal);
+
+    var frame = modal.querySelector('.paper-preview-frame');
+    var titleEl = modal.querySelector('.paper-preview-title');
+    var openEl = modal.querySelector('.paper-preview-open');
+
+    function open(link) {
+      titleEl.textContent = link.getAttribute('data-title') || '';
+      openEl.href = link.href;
+      frame.src = link.getAttribute('data-pdf');
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function close() {
+      modal.classList.remove('open');
+      frame.src = 'about:blank';
+      document.body.style.overflow = '';
+    }
+
+    links.forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        // Let ctrl/cmd/middle-click open the arXiv page in a new tab as usual
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault();
+        open(link);
+      });
+    });
+
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) close();
+    });
+    modal.querySelector('.paper-preview-close').addEventListener('click', close);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal.classList.contains('open')) close();
+    });
+  })();
+</script>

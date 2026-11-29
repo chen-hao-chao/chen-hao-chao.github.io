@@ -30,15 +30,45 @@
           <img class="preview z-depth-1 rounded" src="{{ entry.preview }}">
         {% else %}
           {% assign entry_path = entry.preview | prepend: '/assets/img/publication_preview/' %}
-          {%
-            include figure.liquid
-            loading="eager"
-            path=entry_path
-            sizes = "200px"
-            class="preview z-depth-1 rounded"
-            zoomable=true
-            alt=entry.preview
-          %}
+          {% comment %} Find the paper's arXiv abstract URL (from `arxiv` or an arXiv `pdf` field) {% endcomment %}
+          {% assign arxiv_abs = '' %}
+          {% if entry.arxiv %}
+            {% assign arxiv_abs = entry.arxiv | prepend: 'https://arxiv.org/abs/' %}
+          {% elsif entry.pdf contains 'arxiv.org/abs/' %}
+            {% assign arxiv_abs = entry.pdf | replace: 'http://', 'https://' %}
+          {% endif %}
+          {% if arxiv_abs != '' %}
+            {% assign arxiv_pdf = arxiv_abs | replace: '/abs/', '/pdf/' %}
+            <a
+              href="{{ arxiv_abs }}"
+              class="paper-preview-link"
+              data-pdf="{{ arxiv_pdf }}"
+              data-title="{{ entry.title | strip_html | escape }}"
+              title="Preview paper"
+            >
+              <span class="paper-preview-label" aria-hidden="true">
+                <i class="fa-solid fa-magnifying-glass"></i> Preview paper
+              </span>
+              {%
+                include figure.liquid
+                loading="eager"
+                path=entry_path
+                sizes = "200px"
+                class="preview z-depth-1 rounded"
+                alt=entry.preview
+              %}
+            </a>
+          {% else %}
+            {%
+              include figure.liquid
+              loading="eager"
+              path=entry_path
+              sizes = "200px"
+              class="preview z-depth-1 rounded"
+              zoomable=true
+              alt=entry.preview
+            %}
+          {% endif %}
         {% endif %}
       {% endif %}
     </div>
