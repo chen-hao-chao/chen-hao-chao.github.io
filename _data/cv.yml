@@ -46,7 +46,7 @@
       description:
         - Collaborated with <a href="https://faculty.cc.gatech.edu/~zk15/">Zsolt Kira</a> on efficient training paradigm for flow-based image generative models.
 
-    - title: Research Intern
+    - title: Research Intern 
       institution: MediaTek
       img: mediatek.png
       wrapper_style: "padding: 12px"
