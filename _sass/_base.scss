@@ -557,7 +557,9 @@ ul.task-list input[type="checkbox"] {
   }
 
   // Google Scholar's glyph reads small at the default size
-  a[title="Google Scholar"] {
+  // (targets the icon class, not a[title="Google Scholar"]: the production CSS
+  //  minifier strips the quotes, and an unquoted value with a space is invalid)
+  .ai-google-scholar {
     font-size: 1.5rem;
   }
 
