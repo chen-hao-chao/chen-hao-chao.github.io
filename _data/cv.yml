@@ -9,7 +9,7 @@
       description:
         - Advised by <a href="https://www.cs.toronto.edu/~rahulgk/">Rahul G. Krishnan</a>.
         - Thesis Committee<a>:</a> <a href="https://www.cs.toronto.edu/~duvenaud/">David Duvenaud</a> and <a href="https://www.cs.toronto.edu/~cmaddis/">Chris J. Maddison</a>.
-        - Research Area<a>:</a> Diffusion Language Models, LLM Pretraining, Scaling Laws.
+        - Research Area<a>:</a> Diffusion Language Models, Scaling Laws.
     - title: Master of Computer Science
       institution: National Tsing Hua University, Taiwan
       img: nthu.png
