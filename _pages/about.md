@@ -27,7 +27,7 @@ My current research investigates how diffusion language models scale, with the g
 <li><a href="https://arxiv.org/abs/2603.16077">MDM-Prime</a> (<a href="https://arxiv.org/abs/2505.18495">v1</a>, <a href="https://arxiv.org/abs/2603.16077">v2</a>): A scalable diffusion language model that allows partial word editings.</li>
 <li><a href="https://arxiv.org/abs/2305.15267">EBFlow</a>/<a href="https://arxiv.org/abs/2405.13629">MEow</a>: A flow-based model that enables energy-based reinterpretation and RL applications.</li>
 <li><a href="https://arxiv.org/abs/2209.12753">QCSBM</a>: An architecturally flexible diffusion model that satisfies the conservative property.</li>
-<li><a href="https://arxiv.org/abs/2203.14206">DLSM</a>: A classifier-guidance diffusion model enhanced by likelihood score matching.</li>
+<li><a href="https://arxiv.org/abs/2203.14206">DLSM</a>: A classifier-guidance diffusion model enhanced by likelihood score matching.</li> 
 <!-- <li><a href="https://arxiv.org/abs/2104.14203">Rainbow UDA</a>: An ensemble-distillation framework for semantic segmentation models.</li> -->
 </ul>
 
