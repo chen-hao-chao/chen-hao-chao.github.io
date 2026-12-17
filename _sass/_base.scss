@@ -234,7 +234,11 @@ ul.task-list input[type="checkbox"] {
   transform: rotateY(180deg);
 }
 
-.profile-flip:not(.flipped):hover .profile-flip-inner {
+.profile-flip.flip-disabled {
+  cursor: default;
+}
+
+.profile-flip:not(.flipped):not(.flip-disabled):hover .profile-flip-inner {
   transform: rotateY(20deg);
 }
 

@@ -33,7 +33,8 @@ layout: default
           {% endif %}
           {% capture sizes %}(min-width: {{site.max_width}}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
       30vw, 95vw"{% endcapture %}
-          <div class="profile-flip" id="profile-flip">
+          {% comment %} Set `profile.flip: true` in the page front matter to enable the photo flip {% endcomment %}
+          <div class="profile-flip{% unless page.profile.flip %} flip-disabled{% endunless %}" id="profile-flip">
             <div class="profile-flip-inner">
               <div class="profile-flip-front">
                 {%
@@ -41,14 +42,18 @@ layout: default
                   cache_bust=true
                 %}
               </div>
-              <div class="profile-flip-back">
-                <img src="{{ 'assets/img/flip.png' | relative_url }}" class="{{ profile_image_class }}" alt="{{ page.profile.image }} (flipped)">
-              </div>
+              {% if page.profile.flip %}
+                <div class="profile-flip-back">
+                  <img src="{{ 'assets/img/flip.png' | relative_url }}" class="{{ profile_image_class }}" alt="{{ page.profile.image }} (flipped)">
+                </div>
+              {% endif %}
             </div>
           </div>
           <canvas id="bg-dot-grid" aria-hidden="true"></canvas>
           {% include scripts/bgDotGrid.liquid %}
-          {% include scripts/profileFlip.liquid %}
+          {% if page.profile.flip %}
+            {% include scripts/profileFlip.liquid %}
+          {% endif %}
         {% endif %}
         {% if page.profile.more_info %}
           <div class="more-info">{{ page.profile.more_info }}</div>
